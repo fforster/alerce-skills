@@ -83,7 +83,7 @@ An agent that can only read files still gets the docs, the ADQL and the URLs, bu
 ```bash
 python alerce/scripts/check_skill.py        # structure: every referenced file exists, SKILL.md size
 python alerce/scripts/smoke_test.py         # live: REST, TAP, stamps, cone search, hunter search
-pip install -r requirements-test.txt && pytest   # 218 claim + drift tests; -m examples adds 69 workflow queries (see tests/README.md)
+pip install -r requirements-test.txt && pytest   # 223 claim + drift tests; -m examples adds 69 workflow queries (see tests/README.md)
 ```
 The claim tests verify the skill's factual statements against the live services. The drift tests compare classifiers, schemas, endpoints and features with `tests/baselines/`, so changes on the ALeRCE side surface as failing tests. A GitHub Actions workflow runs them weekly.
 

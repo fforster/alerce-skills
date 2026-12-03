@@ -1,6 +1,6 @@
 # Classifiers and probabilities (live, verified 2026-11-18)
 
-**Every model is still "beta". Never hard-code ids;** look them up by name in TAP `classifier`/`taxonomy` or REST `classifier_api/classifiers`. Classifier names have changed before (e.g. `stamp_classifier_ztf` → `stamp_classifier`), and class ids are per classifier.
+**Every model is still "beta". Never hard-code ids;** look them up by name in TAP `classifier`/`taxonomy` or REST `classifier_api/classifiers`. Without `?survey_id=`, that list returns **both surveys' classifiers**, each tagged with an integer `survey_id` (0 ZTF, 1 LSST); pass `survey_id=ztf|lsst` or filter the rows yourself. Classifier names have changed before (e.g. `stamp_classifier_ztf` → `stamp_classifier`), and class ids are per classifier.
 
 | id | classifier_name | version | survey | classes (class_id) | input |
 |---|---|---|---|---|---|
@@ -19,12 +19,18 @@ There is **no LSST light-curve classifier yet**. The legacy API also carries `lc
 
 ## How to read the probabilities
 - `ranking = 1` is the top class of that classifier. Probabilities are the **latest** prediction only; `probability.lastmjd` says which data the model saw.
-- **Hierarchy**: branch classifiers (`_transient/_stochastic/_periodic`) run on every object and are **conditional** on the branch. `P(SNIa) = P_top(Transient) × P_transient(SNIa | Transient)`. **Never read a branch classifier's top class on its own.** Use the flat `lc_classifier_BHRF_forced_phot` or multiply.
+- **Hierarchy**: branch classifiers (`_transient/_stochastic/_periodic`) run on every object and are **conditional** on the branch. The flat classifier is **exactly** their product: `P_flat(SNIa) = P_top(Transient) × P_transient(SNIa | Transient)`, equal to floating-point precision for every class (checked 2026-12-03). The branches therefore carry no extra information; the ALeRCE explorers hide them from their menus. **Never read a branch classifier's top class on its own.** Use the flat `lc_classifier_BHRF_forced_phot` (or `_top` for the 3-class summary).
 - **Stamp classifiers** see only the first alert's image triplet. They are good for early triage (SN vs AGN vs VS vs asteroid vs bogus) and blind to the later light curve. Known failure modes:
   - The LSST stamp model tags quasars as VS.
   - It classified a pre-explosion host-nucleus detection as bogus/AGN.
   - Many LSST counterparts of real SNe get "asteroid".
 - Thresholds are a trade-off. The hunter's default is "top class SN" with no probability cut, followed by human vetting. For science samples the tutorial used `p > 0.8`.
+
+## New vs legacy classifier database (ZTF)
+- **New (multisurvey) database:** `alerce_tap`, the multisurvey REST API, the production and experimental explorers. It holds the current models: BHRF forced-phot 2.2.0 and its branches, `stamp_classifier` 1.0.4 and `stamp_classifier_2025_beta` 2.1.1.
+- **Legacy database:** the legacy API `api.alerce.online/ztf/v1/objects/{oid}/probabilities` and the legacy client backend. It holds the older generations: the 2019 `lc_classifier` (`hierarchical_rf_1.1.0`, 15 classes) with its branches, older stamp-classifier versions, and ATAT/BHRF `(beta)`. Those models are being **retired**.
+- The two can disagree on the same object (e.g. ZTF19abluyxo: the new BHRF and the 2019 `lc_classifier` give different top classes). Use the new database for science, and say which model and version a class came from.
+- The experimental explorer shows legacy models only on request (`include_legacy=1`, see `../explorer/index.md`).
 
 ## Versions: REST vs TAP spelling
 | source | `classifier_version` |
