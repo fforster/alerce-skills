@@ -6,6 +6,7 @@ Give a human a link whenever they should look at objects. Agents rarely need to 
 This is a FastAPI + htmx rewrite showing **ZTF and LSST together**. Features:
 - Light curve with flux/mag, difference/science, apparent/absolute (Planck18) and dereddened (SF11 E(B−V), Fitzpatrick99) views. It overlays forced photometry, the other survey's counterpart (3″), ZTF DR photometry, model fits (SPM, FLEET, TDE tail) and a GP fit.
 - Stamps rotated North-up, Aladin sky view and a classifier radar.
+- **Classifications come from the multisurvey (new) database for both surveys** (since Dec 2026; before that the explorer read ZTF probabilities from the legacy API). For ZTF the default models are BHRF forced-phot 2.2.0 and the stamp classifiers.
 - Periodogram and phase folding, airmass, and the ZTF AVRO packet viewer.
 - catsHTM + CDS/NED crossmatch with host redshift, TNS info, a nearby-LSST "mover" check, and CSV export.
 
@@ -20,7 +21,18 @@ This is a FastAPI + htmx rewrite showing **ZTF and LSST together**. Features:
 | run a search | `/?survey=lsst&classifier=stamp_classifier_rubin_beta_20260421&class_name=SN&probability=0.5&n_det_min=2&firstmjd_min=61350&lastmjd_min=61360&page=1` |
 | cone search | `/?survey=ztf&ra=149.9287&dec=0.4184&radius=30` (radius in arcsec) |
 
-Accepted search parameters: `classifier, classifier_version, class_name, probability, n_det_min, n_det_max, firstmjd_min, firstmjd_max, lastmjd_min, lastmjd_max, ra, dec, radius, oids, page, identifier`. Dates are MJD floats.
+Accepted search parameters: `include_legacy, classifier, classifier_version, class_name, probability, n_det_min, n_det_max, firstmjd_min, firstmjd_max, lastmjd_min, lastmjd_max, ra, dec, radius, oids, page, identifier`. Dates are MJD floats.
+
+### Legacy classifiers: `include_legacy=1` (ZTF only, temporary)
+- The ZTF search form has an **"Include legacy"** checkbox, and links carry it as `&include_legacy=1`, e.g. `/?survey=ztf&oid=ZTF19abluyxo&include_legacy=1`.
+- It **adds** the models of the old classifier database (read from the legacy API `api.alerce.online/ztf/v1`) to the radar picker and the classifier filter, marked "(legacy)" and listed last. Examples: the 2019-era `lc_classifier` (`hierarchical_rf_1.1.0`) and older `stamp_classifier` versions.
+- It is purely additive. It never replaces a new-DB model, never changes which objects a search matches, and has no "legacy only" mode. A model present in both databases is shown twice when the versions differ (e.g. BHRF 2.2.0 vs 2.1.0).
+- The legacy models are being **retired**. After that the parameter is ignored and old links fall back to the default view.
+- New and legacy classifications of the same object can disagree. Report which model and version a class came from.
+- A fix so that a fresh `include_legacy=1` deep link also shows the legacy models in the radar on first load was pending on 2026-12-03. The search form already honours it.
+
+### Classifier menus hide the taxonomy branches
+The radar picker and the classifier filter list the flat light-curve classifier and its `_top` model, but hide the branch models (`…_periodic`, `…_stochastic`, `…_transient`, including the legacy `lc_classifier_*` branches). Branch models are exactly `flat / top` (see `../classifiers/index.md`), so they add nothing. This is display only: a URL naming a branch classifier still filters.
 
 ### JSON endpoints (small server: call sparingly)
 | endpoint | returns |

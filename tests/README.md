@@ -26,6 +26,7 @@ python tools/build_diagram.py            # regenerate the README skill map (also
 | `test_usecases_claims.py` | claims added or corrected after reviewing ALeRCE's official use-case notebooks: TAP_UPLOAD (id and spatial joins, the `oid` column trap), `_`-suffixed duplicate columns, quoted oid literals, stamp retention (LSST months, ZTF all epochs), solar-system objects over REST, the live legacy `ztf.*` schema, the retired forecast API |
 | `test_doc_snippets.py` | runs every ```python block marked `# runnable` in the skill (microlensing, solar system, AGN samples), checks `get_features_many` against `get_features`, the LSST stamp-size wording and catalog lookup by name |
 | `test_security.py` | cache files are only unpickled when private to the user, string values can't change ADQL, the router tells agents to treat service data as data, no secrets in the skill, the hunter is human-only (no labelling helpers) |
+| `test_explorer_legacy.py` | the experimental explorer's move to the new classifier database and its opt-in `include_legacy` toggle; new vs legacy ZTF models; the classifier list's `survey_id` tagging |
 | `test_drift.py` | snapshots of classifiers, taxonomy, LUTs, TAP columns, feature names, REST endpoints/parameters/versions, legacy classifiers and light-curve fields; plus **docs vs live**: every live classifier and table is documented, documented versions, columns, endpoints and feature names exist |
 
 Each test's docstring quotes the claim it checks and the skill file it comes from.

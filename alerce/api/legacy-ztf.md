@@ -1,6 +1,6 @@
 # Legacy ZTF API and other api.alerce.online services
 
-Base `https://api.alerce.online/ztf/v1/` (Flask, ZTF only, keyed by ZTF name). It is still heavily used and has no retirement date, but prefer the multisurvey API (`multisurvey.md`, `survey_id=ztf`). Use the legacy API when you need the **legacy classifiers** (`lc_classifier` 15-class BHRF, ATAT) or **all historical feature versions** (`/objects/{oid}/features`). The multisurvey API serves the current features at `features_api/features` (see `multisurvey.md`).
+Base `https://api.alerce.online/ztf/v1/` (Flask, ZTF only, keyed by ZTF name). It is still heavily used and has no retirement date, but prefer the multisurvey API (`multisurvey.md`, `survey_id=ztf`). Use the legacy API when you need the **legacy classifiers** (`lc_classifier` 15-class BHRF, ATAT; that database is being retired, and ALeRCE's explorers now read probabilities from the multisurvey API by default) or **all historical feature versions** (`/objects/{oid}/features`). The multisurvey API serves the current features at `features_api/features` (see `multisurvey.md`).
 
 ## Endpoints
 | endpoint | notes |

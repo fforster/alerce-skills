@@ -1,6 +1,6 @@
 # Multisurvey REST API reference (`https://api-lsst.alerce.online`), verified 2026-11-18
 
-Each service has OpenAPI docs at `/<name>_api/docs`. Versions: object 0.2.24, lightcurve 0.2.27, stamps 0.2.25, the rest 0.2.20. `*` = required.
+Each service has OpenAPI docs at `/<name>_api/docs`. Versions (2026-12-03): object 0.2.29, lightcurve 0.2.29, aladin 0.2.29, stamps 0.2.25, the rest 0.2.20. The December bumps changed no endpoint, parameter or response field that the skill's tests track. `*` = required.
 
 ## object_api
 ### `GET /object_api/object` — `oid*`, `survey_id*`, `return_survey_extra=false`
@@ -66,7 +66,7 @@ With one oid, a missing object answers 404. With several oids, missing ones are 
 These are the latest values only. For a ZTF object the list can include several historical versions of a classifier. Keep the highest version, or match the TAP dotted version by its digits.
 
 ## classifier_api
-- `GET /classifier_api/classifiers[?classifier_name][&survey_id]` → `[{"classifier_name","classifier_version":"2.0.2","classes":["SN","AGN","VS","asteroid","bogus"],"classifier_id":3,"survey_id":1}]`.
+- `GET /classifier_api/classifiers[?classifier_name][&survey_id]`: **without `survey_id` you get every survey's classifiers** (10 rows: 7 ZTF with `survey_id` 0, 3 LSST with 1); with it, only that survey's. Response: `[{"classifier_name","classifier_version":"2.0.2","classes":["SN","AGN","VS","asteroid","bogus"],"classifier_id":3,"survey_id":1}]`.
 - `GET /classifier_api/classes?classifier_name*&classifier_version*[&survey_id]` → `[{"name":…}]` in taxonomy order.
 
 ## features_api

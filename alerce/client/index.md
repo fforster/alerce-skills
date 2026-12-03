@@ -42,7 +42,7 @@ c.catshtm_redshift(149.92867, 0.418448, 10)     # first z / zphot found, e.g. 0.
    - `get_stamps` gives an `HDUList` on legacy and a dict `{cutoutScience, cutoutTemplate, cutoutDifference}` on multisurvey.
    - `query_objects` defaults to pandas; every other method defaults to json.
    - On dict responses `format="votable"` fails. `format="pandas"` gives one row: fine for `query_object`, a row of lists for `query_lightcurve` (use json there).
-5. **Classifier names differ by backend.** `lc_classifier` exists only on legacy; on multisurvey it fails with `ParseError … not found`. Probability versions are ints there (2.0.2 → 202).
+5. **Classifier names differ by backend.** `lc_classifier` exists only on legacy; on multisurvey it fails with `ParseError … not found`. The legacy backend's `query_probabilities` returns the legacy database's models, which are being retired. Use `ztf_backend="multisurvey"` for the current BHRF 2.2.0. Probability versions are ints there (2.0.2 → 202).
 6. **Legacy ZTF accepts any kwarg silently** (`n_det` is ignored; it wants `ndet`). Multisurvey validates and raises `ValueError("Invalid parameter: …")`.
 7. **Bad stamp/Avro ids surface oddly**: stamps raise `gzip.BadGzipFile`; `get_avro` returns the error body as bytes. LSST Avro is not served.
 8. **Exceptions**: 400 `ParseError`, 404 `ObjectNotFoundError`, other ≥400 `APIError` (all `alerce.exceptions`). The message comes from the API's `detail`.

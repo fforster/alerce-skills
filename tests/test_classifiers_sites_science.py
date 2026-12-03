@@ -34,12 +34,12 @@ def test_class_ids_are_per_classifier():
 
 @pytest.mark.live
 def test_bhrf_hierarchy_is_consistent():
-    """Claim: P(class) ~ P_top(branch) x P_branch(class); the flat classifier agrees in ranking."""
+    """Claim (classifiers/index.md): the flat BHRF probability is EXACTLY P_top(branch) x P_branch(class)."""
     p = am.get_probabilities(ZTF_QSO, 0)
     get = lambda clf, cls: float(p[(p.classifier_name == clf) & (p.class_name == cls)].probability.iloc[0])
     prod = get("lc_classifier_BHRF_forced_phot_top", "Stochastic") * get("lc_classifier_BHRF_forced_phot_stochastic", "QSO")
     flat = get("lc_classifier_BHRF_forced_phot", "QSO")
-    assert prod == pytest.approx(flat, abs=0.15)
+    assert prod == pytest.approx(flat, abs=1e-5)
 
 
 @pytest.mark.live
